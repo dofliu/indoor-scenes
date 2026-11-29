@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "scenes": [
     {
       "id": "001",
@@ -539,6 +539,31 @@
       ],
       "created": "2026-11-28",
       "preview": "scenes/022_scada_control_room/preview.png"
+    },
+    {
+      "id": "023",
+      "dir": "023_training_room",
+      "name_zh": "教室／培訓室",
+      "name_en": "Classroom / Training Room",
+      "category": "meeting",
+      "size_m": [
+        12,
+        10
+      ],
+      "height_m": 3.0,
+      "doors": 3,
+      "anchors": 47,
+      "seats": 25,
+      "tags": [
+        "classroom",
+        "training",
+        "lecture",
+        "projector",
+        "whiteboard",
+        "24-seats"
+      ],
+      "created": "2026-11-29",
+      "preview": "scenes/023_training_room/preview.png"
     }
   ]
 }

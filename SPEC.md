@@ -72,6 +72,11 @@ category：office / meeting / social / factory / lab / service / connector。
   `shift_supervisor` 值班主任）對應到 glb 內的操作台物件、`SEAT_*` 與 `STATUS_*` 錨點，方便依職責指派人物與顯示狀態。
 - `displays`：場景內的大型顯示設備 `[{object, kind(video_wall/annunciator/screen), wall, size_m?, content?}]`，供程式替換貼圖或疊加即時資料。
 
+#### 選用欄位 `tables`、`instructor`（023 起）
+- `tables`：教室／培訓室的課桌清單 `[{id, row, col, object, seats:[SEAT_student_*], status_anchor}]`（row 1 為最前排、col 1 為最西排），
+  方便依座位表指派學員、以桌為單位顯示狀態（分組討論、舉手、完成進度）。
+- `instructor`：講師資訊 `{object, seat, status_anchor, teach_anchors:[...]}`，`teach_anchors` 為授課時可輪流站立的位置（講桌、布幕旁、白板、海報夾）。
+
 ## 座標轉換（glb）
 glTF 為 Y-up：`gx = x, gy = z, gz = −y`。`scene.json` 的所有座標為 Blender（Z-up）座標。
 

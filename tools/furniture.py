@@ -2839,3 +2839,52 @@ def logbook(S, x, y, yaw=0.0, z=0.9, name="Logbook"):
         p.box(0.42 + k * 0.075, 0.02, 0.16, 0.06, 0.26, 0.32, mat("binder_%d" % k, c, rough=0.6))
     p.finish(obstacle=False)
     return p
+
+
+# ---------------------------------------------------------------- 教室／培訓室（023 起）
+def training_table(S, x, y, yaw=0.0, w=1.6, d=0.6, h=0.74, top="desk_white", lamp=(0.2, 0.9, 0.3), name="TrainingTable"):
+    """雙人培訓桌（T 型腳、前擋板、走線孔蓋；學員坐在 -Y 側面向 +Y）。lamp：桌面前緣的小型狀態指示燈顏色（None 不放）。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    p.box(0, 0, h - 0.0125, w, d, 0.025, top)
+    p.box(0, 0, h - 0.027, w - 0.1, d - 0.1, 0.004, "desk_leg")
+    for sx in (-1, 1):
+        lx = sx * (w / 2 - 0.12)
+        p.box(lx, 0, 0.015, 0.06, d - 0.06, 0.03, "desk_leg")
+        p.box(lx, 0.02, (h - 0.025) / 2, 0.05, 0.08, h - 0.05, "desk_leg")
+    p.box(0, d / 2 - 0.06, h - 0.22, w - 0.3, 0.015, 0.34, "desk_leg")           # 前擋板
+    for sx in (-1, 1):
+        p.box(sx * w / 4, d / 2 - 0.09, h + 0.002, 0.14, 0.06, 0.004, "plastic_black")  # 走線孔蓋
+    if lamp:
+        p.cyl(0, d / 2 - 0.09, h + 0.02, 0.03, 0.04, "metal_dark", seg=10)
+        p.sphere(0, d / 2 - 0.09, h + 0.055, 0.028,
+                 mat("status_" + "_".join("%d" % (c * 10) for c in lamp), lamp, emit=lamp), seg=8)
+    p.finish(footprint=(w, d))
+    return p
+
+
+def flipchart(S, x, y, yaw=0.0, name="Flipchart"):
+    """三腳架海報夾（翻頁白板紙），紙面朝 -Y。"""
+    p = Piece(S, name, x, y, yaw=yaw, coll="PROPS")
+    p.box(0, -0.02, 1.35, 0.7, 0.025, 1.0, "metal")
+    p.box(0, -0.036, 1.33, 0.64, 0.008, 0.9, "paper")
+    p.box(0, -0.04, 1.80, 0.66, 0.03, 0.05, "metal_dark")
+    p.box(0, -0.06, 0.86, 0.6, 0.06, 0.02, "metal_dark")
+    for sx in (-1, 1):
+        p.box(sx * 0.33, -0.12, 0.92, 0.025, 0.025, 1.86, "metal_dark", rz=0.0)
+    p.box(0, 0.28, 0.9, 0.025, 0.025, 1.84, "metal_dark")
+    p.box(0, 0.08, 1.2, 0.03, 0.42, 0.02, "metal_dark")
+    for k, c in enumerate(((0.8, 0.1, 0.1), (0.1, 0.3, 0.8), (0.1, 0.6, 0.2))):
+        p.cyl(-0.15 + 0.15 * k, -0.06, 0.885, 0.012, 0.11, mat("marker_%d" % k, c), seg=8, axis="X")
+    p.finish(footprint=(0.7, 0.6))
+    return p
+
+
+def wall_clock(S, x, y, yaw=0.0, z=2.45, r=0.17, name="WallClock"):
+    """壁掛圓鐘，鐘面朝 -Y（yaw=0 時貼北牆）。"""
+    p = Piece(S, name, x, y, z, yaw=yaw, coll="PROPS")
+    p.cyl(0, -0.02, 0, r, 0.04, "metal_dark", seg=24, axis="Y")
+    p.cyl(0, -0.042, 0, r - 0.02, 0.004, "whiteboard", seg=24, axis="Y")
+    p.box(0, -0.046, 0.05, 0.012, 0.004, 0.11, "plastic_black")
+    p.box(0.035, -0.046, 0.0, 0.08, 0.004, 0.012, "plastic_black")
+    p.finish(obstacle=False)
+    return p

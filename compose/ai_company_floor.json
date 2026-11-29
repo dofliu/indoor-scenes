@@ -180,6 +180,18 @@
         12,
         8
       ]
+    },
+    {
+      "scene": "023_training_room",
+      "offset": [
+        12,
+        24
+      ],
+      "rot": 0,
+      "size_m": [
+        12,
+        10
+      ]
     }
   ],
   "doors": [
@@ -888,6 +900,42 @@
       "position": [
         39.0,
         21.9,
+        0.0
+      ]
+    },
+    {
+      "id": "T15_DOOR_S_01",
+      "tile": 15,
+      "scene": "023_training_room",
+      "wall": "S",
+      "width_m": 1.0,
+      "position": [
+        13.0,
+        24.1,
+        0.0
+      ]
+    },
+    {
+      "id": "T15_DOOR_S_02",
+      "tile": 15,
+      "scene": "023_training_room",
+      "wall": "S",
+      "width_m": 1.0,
+      "position": [
+        23.0,
+        24.1,
+        0.0
+      ]
+    },
+    {
+      "id": "T15_DOOR_W_01",
+      "tile": 15,
+      "scene": "023_training_room",
+      "wall": "W",
+      "width_m": 1.0,
+      "position": [
+        12.1,
+        33.0,
         0.0
       ]
     }
@@ -4648,8 +4696,572 @@
       ],
       "yaw_deg": 0.0,
       "tile": 14
+    },
+    {
+      "id": "T15_STAND_whiteboard_01",
+      "type": "STAND",
+      "use": "whiteboard",
+      "position": [
+        15.1,
+        33.0,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STAND_whiteboard_02",
+      "type": "STAND",
+      "use": "whiteboard",
+      "position": [
+        20.9,
+        33.0,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STAND_screen_01",
+      "type": "STAND",
+      "use": "screen",
+      "position": [
+        19.75,
+        32.9,
+        0.0
+      ],
+      "yaw_deg": -180.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STAND_lectern_01",
+      "type": "STAND",
+      "use": "lectern",
+      "position": [
+        16.9,
+        32.8,
+        0.0
+      ],
+      "yaw_deg": -180.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_instructor_01",
+      "type": "SEAT",
+      "use": "instructor",
+      "position": [
+        22.3,
+        32.9,
+        0.0
+      ],
+      "yaw_deg": -180.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_01",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        22.3,
+        32.4,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_02",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        14.7,
+        30.9,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_01",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        14.3,
+        30.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_02",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        15.1,
+        30.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_03",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        18.0,
+        30.9,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_03",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        17.6,
+        30.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_04",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        18.4,
+        30.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_04",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        21.3,
+        30.9,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_05",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        20.9,
+        30.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_06",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        21.7,
+        30.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_05",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        14.7,
+        29.4,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_07",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        14.3,
+        28.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_08",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        15.1,
+        28.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_06",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        18.0,
+        29.4,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_09",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        17.6,
+        28.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_10",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        18.4,
+        28.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_07",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        21.3,
+        29.4,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_11",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        20.9,
+        28.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_12",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        21.7,
+        28.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_08",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        14.7,
+        27.9,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_13",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        14.3,
+        27.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_14",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        15.1,
+        27.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_09",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        18.0,
+        27.9,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_15",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        17.6,
+        27.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_16",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        18.4,
+        27.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_10",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        21.3,
+        27.9,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_17",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        20.9,
+        27.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_18",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        21.7,
+        27.32,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_11",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        14.7,
+        26.4,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_19",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        14.3,
+        25.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_20",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        15.1,
+        25.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_12",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        18.0,
+        26.4,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_21",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        17.6,
+        25.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_22",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        18.4,
+        25.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STATUS_13",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        21.3,
+        26.4,
+        2.2
+      ],
+      "yaw_deg": 0.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_23",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        20.9,
+        25.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_SEAT_student_24",
+      "type": "SEAT",
+      "use": "student",
+      "position": [
+        21.7,
+        25.82,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "tile": 15
+    },
+    {
+      "id": "T15_STAND_flipchart_01",
+      "type": "STAND",
+      "use": "flipchart",
+      "position": [
+        13.75,
+        31.3,
+        0.0
+      ],
+      "yaw_deg": 90,
+      "tile": 15
+    },
+    {
+      "id": "T15_POI_materials_01",
+      "type": "POI",
+      "use": "materials",
+      "position": [
+        17.1,
+        25.3,
+        0.0
+      ],
+      "yaw_deg": -180.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_POI_printer_01",
+      "type": "POI",
+      "use": "printer",
+      "position": [
+        19.3,
+        25.4,
+        0.0
+      ],
+      "yaw_deg": -180.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_POI_water_01",
+      "type": "POI",
+      "use": "water",
+      "position": [
+        20.6,
+        25.2,
+        0.0
+      ],
+      "yaw_deg": -180.0,
+      "tile": 15
+    },
+    {
+      "id": "T15_POI_coat_01",
+      "type": "POI",
+      "use": "coat",
+      "position": [
+        14.9,
+        25.25,
+        0.0
+      ],
+      "yaw_deg": -180.0,
+      "tile": 15
     }
   ],
-  "connected_door_pairs": 17,
+  "connected_door_pairs": 18,
   "warnings": []
 }
