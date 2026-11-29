@@ -176,3 +176,42 @@ def status_lamp(S, x, y, z=2.0, name="StatusLamp", color=(0.2, 0.9, 0.3)):
     p.sphere(0, 0, -0.06, 0.05, mat("status_" + "_".join("%d" % (c * 10) for c in color), color, emit=color), seg=10)
     p.finish(obstacle=False)
     return p
+
+
+def stool(S, x, y, h=0.48, color="fabric_teal", name="Stool"):
+    """圓凳（無靠背）。"""
+    p = Piece(S, name, x, y)
+    p.cyl(0, 0, 0.015, 0.2, 0.03, "metal_dark", seg=16)
+    p.cyl(0, 0, h / 2, 0.025, h - 0.06, "metal_dark", seg=8)
+    p.cyl(0, 0, h - 0.04, 0.19, 0.08, color, seg=18)
+    p.finish(obstacle=False)
+    return p
+
+
+def phone_booth(S, x, y, yaw=0.0, w=1.4, d=1.3, h=2.08, shell="wall_dark", lining="fabric_teal", name="PhoneBooth"):
+    """單人電話亭／專注艙：三面隔音板 + 頂板 + 靠背板的小桌，開口朝 -Y（yaw=0）。
+    (x, y) 為艙體中心。使用者坐在艙內面向 +Y（小桌）。導航障礙：兩側板、背板與小桌。"""
+    t = 0.06
+    p = Piece(S, name, x, y, yaw=yaw)
+    p.box(0, d / 2 - t / 2, h / 2, w, t, h, shell)                       # 背板
+    p.box(0, d / 2 - t - 0.015, 1.25, w - 2 * t, 0.03, 1.3, lining)       # 背面吸音襯
+    for sx in (-1, 1):
+        p.box(sx * (w / 2 - t / 2), 0, h / 2, t, d, h, shell)             # 側板
+        p.box(sx * (w / 2 - t - 0.015), 0.05, 1.25, 0.03, d - 0.3, 1.3, lining)
+    p.box(0, 0, h - t / 2, w, d, t, shell)                                 # 頂板
+    p.box(0, -d / 2 + 0.03, h - t - 0.09, w - 2 * t, 0.06, 0.18, shell)   # 開口上緣橫樑
+    p.box(0, 0.1, h - t - 0.01, 0.5, 0.5, 0.02,
+          mat("booth_light", (1.0, 0.95, 0.85), emit=(1.0, 0.92, 0.8)))    # 艙內燈板
+    sd = 0.4                                                               # 小桌
+    p.box(0, d / 2 - t - sd / 2, 0.74, w - 2 * t, sd, 0.03, "wood_light")
+    p.box(0, d / 2 - t - 0.03, 0.55, 0.04, 0.04, 0.36, "metal_dark")
+    p.box(0, 0, 0.004, w - 2 * t, d - t, 0.008, mat("rug_blue", rough=0.95))  # 艙內地毯
+    p.finish(obstacle=False)
+    c, s = math.cos(yaw), math.sin(yaw)
+
+    def obs(ox, oy, ow, od):
+        S.obstacles.append((x + ox * c - oy * s, y + ox * s + oy * c, yaw, ow, od))
+    for sx in (-1, 1):
+        obs(sx * (w / 2 - t / 2), 0, t, d)
+    obs(0, d / 2 - t - sd / 2, w, sd + t)
+    return p
