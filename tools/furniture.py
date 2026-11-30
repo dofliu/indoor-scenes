@@ -2888,3 +2888,280 @@ def wall_clock(S, x, y, yaw=0.0, z=2.45, r=0.17, name="WallClock"):
     p.box(0.035, -0.046, 0.0, 0.08, 0.004, 0.012, "plastic_black")
     p.finish(obstacle=False)
     return p
+
+
+# ---------------------------------------------------------------- 醫院護理站（024 起）
+HOSP_TEAL = (0.16, 0.55, 0.56)
+HOSP_MINT = (0.70, 0.86, 0.82)
+
+
+def _hm(name, rgb, **kw):
+    return mat("hosp_" + name, rgb, **kw)
+
+
+def nurse_counter(S, x, y, yaw=0.0, w=3.0, d=0.8, h_low=0.76, h_high=1.08, name="NurseCounter"):
+    """護理站櫃台段：訪客側（本地 -Y）為高檯面 h_high 的前板＋檯緣，工作側（本地 +Y）為 h_low 的書寫桌面；
+    前板下緣一條青綠飾帶（無文字）。(x,y) 為整段中心，footprint = w×d。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    body = _hm("counter_body", (0.93, 0.93, 0.91), rough=0.45)
+    top = _hm("counter_top", (0.80, 0.68, 0.52), rough=0.4)
+    p.box(0, -d / 2 + 0.15, h_high / 2, w, 0.3, h_high, body)                    # 前板
+    p.box(0, -d / 2 + 0.13, h_high + 0.015, w + 0.04, 0.38, 0.03, top)          # 高檯面
+    p.box(0, -d / 2 - 0.002, 0.12, w - 0.02, 0.006, 0.08, _hm("teal", HOSP_TEAL, rough=0.4))
+    p.box(0, -d / 2 - 0.003, 0.62, w - 0.3, 0.006, 0.02, _hm("mint", HOSP_MINT))
+    p.box(0, 0.15, h_low - 0.015, w - 0.02, d - 0.3, 0.03, top)                  # 工作桌面
+    for sx in (-1, 1):
+        p.box(sx * (w / 2 - 0.02), 0.15, (h_low - 0.03) / 2, 0.04, d - 0.32, h_low - 0.03, body)
+    p.box(0, d / 2 - 0.25, 0.42, w - 0.1, 0.02, 0.5, _hm("counter_modesty", (0.85, 0.86, 0.85)))
+    p.finish(footprint=(w, d))
+    return p
+
+
+def hospital_bed(S, x, y, yaw=0.0, L=2.1, W=1.0, backrest=25, name="HospitalBed"):
+    """病床：床頭在本地 +Y，附床頭／床尾板、可收側欄、床墊、枕頭、蓋被、四輪；床背抬起 backrest 度。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    frame = _hm("bed_frame", (0.70, 0.72, 0.74), rough=0.35, metal=0.4)
+    pl = _hm("bed_panel", (0.88, 0.90, 0.91), rough=0.4)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p.cyl(sx * (W / 2 - 0.08), sy * (L / 2 - 0.12), 0.06, 0.06, 0.05, "plastic_black", seg=10, axis="X")
+            p.box(sx * (W / 2 - 0.08), sy * (L / 2 - 0.12), 0.2, 0.04, 0.04, 0.24, frame)
+    p.box(0, 0, 0.36, W - 0.1, L - 0.2, 0.08, frame)
+    p.box(0, -0.25, 0.47, W - 0.06, L * 0.62, 0.14, _hm("mattress", (0.55, 0.72, 0.85), rough=0.7))
+    # 抬起的床背（繞本地 X 旋轉 → 以多個階梯盒近似）
+    a = math.radians(backrest)
+    seg_l = L * 0.36
+    cy0 = L / 2 - 0.12 - seg_l
+    for k in range(4):
+        t = (k + 0.5) / 4
+        p.box(0, cy0 + math.cos(a) * seg_l * t, 0.47 + math.sin(a) * seg_l * t, W - 0.06, seg_l / 4 + 0.02, 0.14,
+              _hm("mattress", (0.55, 0.72, 0.85), rough=0.7))
+    p.box(0, cy0 + math.cos(a) * seg_l * 0.72, 0.62 + math.sin(a) * seg_l * 0.72, W * 0.6, 0.3, 0.12,
+          _hm("pillow", (0.96, 0.96, 0.95), rough=0.8))
+    p.box(0, -0.45, 0.56, W - 0.02, L * 0.5, 0.06, _hm("blanket", (0.82, 0.88, 0.92), rough=0.85))
+    p.box(0, -0.66, 0.595, W - 0.02, 0.35, 0.02, _hm("blanket_band", HOSP_TEAL, rough=0.85))
+    p.box(0, L / 2 - 0.03, 0.72, W, 0.05, 0.6, pl)                                # 床頭板
+    p.box(0, -L / 2 + 0.03, 0.62, W, 0.05, 0.42, pl)                              # 床尾板
+    p.box(0, -L / 2 - 0.005, 0.72, W * 0.5, 0.01, 0.12, _hm("bed_ctrl", (0.25, 0.3, 0.35)))
+    for sx in (-1, 1):
+        p.box(sx * (W / 2 + 0.01), 0.35, 0.72, 0.03, 0.7, 0.24, pl)              # 頭側欄（升起）
+        p.box(sx * (W / 2 + 0.01), -0.45, 0.48, 0.03, 0.7, 0.05, frame)            # 尾側欄（收下）
+    p.finish(footprint=(W + 0.06, L))
+    return p
+
+
+def bed_headwall(S, x, y, yaw=0.0, w=1.6, name="Headwall"):
+    """床頭設備帶（壁掛，面朝本地 -Y）：醫療氣體出口、插座、閱讀燈、護理呼叫鈕。"""
+    p = Piece(S, name, x, y, yaw=yaw, coll="PROPS")
+    p.box(0, -0.04, 1.55, w, 0.08, 0.32, _hm("headwall", (0.90, 0.92, 0.92), rough=0.4))
+    p.box(0, -0.081, 1.72, w, 0.004, 0.025, _hm("teal", HOSP_TEAL, rough=0.4))
+    cols = ((0.15, 0.55, 0.25), (0.92, 0.92, 0.92), (0.95, 0.80, 0.10), (0.20, 0.35, 0.80))
+    for k, c in enumerate(cols):
+        p.cyl(-w / 2 + 0.2 + k * 0.16, -0.085, 1.5, 0.035, 0.02, _hm("gas_%d" % k, c), seg=12, axis="Y")
+    for k in range(3):
+        p.box(w / 2 - 0.5 + k * 0.14, -0.083, 1.5, 0.08, 0.006, 0.06, "plastic_white")
+    p.box(0, -0.1, 1.85, 0.5, 0.12, 0.05, "plastic_white")
+    p.box(0, -0.1, 1.823, 0.44, 0.1, 0.004, _hm("reading_light", (1, 0.95, 0.85), emit=(1, 0.92, 0.8)))
+    p.cyl(w / 2 - 0.12, -0.085, 1.6, 0.025, 0.02, _hm("call_btn", (0.9, 0.2, 0.15), emit=(0.9, 0.2, 0.1)), seg=10, axis="Y")
+    p.finish(obstacle=False)
+    return p
+
+
+def bedside_monitor(S, x, y, yaw=0.0, name="VitalsMonitor"):
+    """生理監視器（附輪立架）：螢幕面朝本地 -Y，以發光波形條表示心電圖／血氧／呼吸（無文字）。"""
+    p = Piece(S, name, x, y, yaw=yaw, coll="PROPS")
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        p.box(0.14 * math.cos(a), 0.14 * math.sin(a), 0.04, 0.28, 0.03, 0.025, "metal_dark", rz=a)
+    p.cyl(0, 0, 0.7, 0.018, 1.3, "metal", seg=8)
+    p.box(0, 0.03, 1.42, 0.36, 0.08, 0.28, "plastic_white")
+    p.box(0, -0.012, 1.43, 0.31, 0.004, 0.22, _hm("monitor_bg", (0.02, 0.03, 0.04), rough=0.2))
+    for k, c in enumerate(((0.2, 0.95, 0.3), (0.2, 0.8, 0.95), (0.95, 0.85, 0.2))):
+        z = 1.5 - k * 0.065
+        for j in range(6):
+            hz = 0.012 + (0.03 if (j + k) % 3 == 1 and k == 0 else 0.006 * ((j * 7 + k) % 3))
+            p.box(-0.12 + j * 0.035, -0.015, z, 0.03, 0.002, hz, _hm("wave_%d" % k, c, emit=c))
+        p.box(0.11, -0.015, z, 0.05, 0.002, 0.035, _hm("wave_%d" % k, c, emit=c))
+    p.finish(obstacle=False)
+    return p
+
+
+def iv_pole(S, x, y, name="IVPole"):
+    """點滴架：五爪附輪底座、立桿、掛勾與點滴袋、輸液幫浦。"""
+    p = Piece(S, name, x, y, coll="PROPS")
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        p.box(0.13 * math.cos(a), 0.13 * math.sin(a), 0.04, 0.26, 0.025, 0.02, "metal", rz=a)
+    p.cyl(0, 0, 1.0, 0.012, 1.95, "metal", seg=8)
+    p.box(0, 0, 1.97, 0.3, 0.015, 0.015, "metal")
+    for sx in (-1, 1):
+        p.box(sx * 0.1, 0, 1.82, 0.12, 0.012, 0.18, _hm("iv_bag", (0.85, 0.92, 0.95), rough=0.1, alpha=0.6))
+        p.cyl(sx * 0.1, 0, 1.68, 0.004, 0.12, "plastic_white", seg=6)
+    p.box(0, 0.06, 1.15, 0.14, 0.1, 0.18, "plastic_white")
+    p.box(0, 0.009, 1.18, 0.09, 0.002, 0.05, _hm("pump_scr", (0.2, 0.7, 0.95), emit=(0.2, 0.7, 0.95)))
+    p.finish(obstacle=False)
+    return p
+
+
+def overbed_table(S, x, y, yaw=0.0, w=0.8, d=0.4, h=0.9, name="OverbedTable"):
+    """床上桌（C 型底座，桌面懸臂朝本地 -X）。"""
+    p = Piece(S, name, x, y, yaw=yaw, coll="PROPS")
+    p.box(w / 2 - 0.05, 0, 0.03, 0.08, d + 0.1, 0.04, "metal_dark")
+    p.box(w / 2 - 0.05, 0, h / 2, 0.05, 0.05, h, "metal")
+    p.box(0, 0, h, w, d, 0.025, _hm("counter_top", (0.80, 0.68, 0.52), rough=0.4))
+    p.cyl(-0.2, 0, h + 0.06, 0.035, 0.11, _hm("cup", (0.95, 0.95, 0.95)), seg=10)
+    p.finish(obstacle=False)
+    return p
+
+
+def privacy_curtain(S, x0, y0, x1, y1, z0=0.35, z1=2.75, folds=None, obstacle=True, name="Curtain"):
+    """隔簾：沿軸向線段（(x0,y0)-(x1,y1)）的皺褶布簾＋天花板軌道（掛到 S.H）。上方 0.4 m 為網眼段。"""
+    horiz = abs(x1 - x0) >= abs(y1 - y0)
+    L = abs(x1 - x0) if horiz else abs(y1 - y0)
+    p = Piece(S, name, min(x0, x1), min(y0, y1), coll="PROPS")
+    n = folds or max(3, int(L / 0.16))
+    cloth = _hm("curtain", (0.62, 0.80, 0.80), rough=0.9)
+    mesh = _hm("curtain_mesh", (0.9, 0.92, 0.92), rough=0.9, alpha=0.55)
+    seg = L / n
+    for k in range(n):
+        c = (k + 0.5) * seg
+        off = 0.035 if k % 2 else -0.035
+        rz = 0.45 if k % 2 else -0.45
+        for (za, zb, m) in ((z0, z1 - 0.4, cloth), (z1 - 0.4, z1, mesh)):
+            if horiz:
+                p.box(c, off, (za + zb) / 2, seg * 1.12, 0.012, zb - za, m, rz=rz)
+            else:
+                p.box(off, c, (za + zb) / 2, 0.012, seg * 1.12, zb - za, m, rz=rz)
+    if horiz:
+        p.box(L / 2, 0, S.H - 0.03, L + 0.1, 0.04, 0.03, "metal")
+    else:
+        p.box(0, L / 2, S.H - 0.03, 0.04, L + 0.1, 0.03, "metal")
+    p.finish(obstacle=False)
+    if obstacle:
+        if horiz:
+            S.obstacles.append((min(x0, x1) + L / 2, y0, 0.0, L, 0.08))
+        else:
+            S.obstacles.append((x0, min(y0, y1) + L / 2, 0.0, 0.08, L))
+    return p
+
+
+def med_dispensing_cabinet(S, x, y, yaw=0.0, w=1.0, d=0.6, h=1.9, name="MedDispenser"):
+    """自動化藥品調劑櫃（通用型）：上段觸控螢幕與指紋／條碼讀取，中下段彩色抽屜格與狀態燈。正面朝本地 -Y。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    p.box(0, 0, h / 2, w, d, h, _hm("disp_body", (0.88, 0.89, 0.90), rough=0.4))
+    p.box(0, -d / 2 - 0.004, h - 0.08, w, 0.01, 0.1, _hm("teal", HOSP_TEAL, rough=0.4))
+    p.box(-0.15, -d / 2 - 0.03, 1.38, 0.36, 0.05, 0.26, "plastic_black")
+    p.box(-0.15, -d / 2 - 0.056, 1.38, 0.32, 0.002, 0.22, _hm("disp_scr", (0.1, 0.4, 0.6), emit=(0.15, 0.55, 0.85)))
+    p.box(0.25, -d / 2 - 0.02, 1.36, 0.14, 0.04, 0.1, "metal_dark")
+    p.box(0.25, -d / 2 - 0.041, 1.38, 0.06, 0.002, 0.03, _hm("scan_red", (0.9, 0.15, 0.1), emit=(0.9, 0.1, 0.1)))
+    cols = ((0.30, 0.55, 0.85), (0.90, 0.90, 0.88), (0.95, 0.75, 0.25), (0.90, 0.90, 0.88), (0.45, 0.70, 0.45))
+    for r in range(5):
+        z = 1.12 - r * 0.21
+        for c in range(3):
+            cx = -w / 2 + (c + 0.5) * w / 3
+            p.box(cx, -d / 2 - 0.006, z, w / 3 - 0.03, 0.012, 0.18, _hm("drawer_%d" % ((r + c) % 5), cols[(r + c) % 5]))
+            lit = (0.2, 0.9, 0.3) if (r * 3 + c) % 4 else (0.95, 0.7, 0.1)
+            p.box(cx + w / 6 - 0.05, -d / 2 - 0.014, z + 0.06, 0.02, 0.004, 0.02, _hm("led_%d" % ((r * 3 + c) % 4 == 0), lit, emit=lit))
+    p.finish(footprint=(w, d))
+    return p
+
+
+def med_cart(S, x, y, yaw=0.0, w=0.75, d=0.5, h=1.0, laptop=True, name="MedCart"):
+    """給藥車／行動護理工作車：彩色抽屜、側掛垃圾桶、推把；laptop=True 時頂部有筆電與掃碼槍。推把在本地 +Y。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    body = _hm("cart_body", (0.90, 0.91, 0.92), rough=0.4)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p.cyl(sx * (w / 2 - 0.06), sy * (d / 2 - 0.06), 0.045, 0.04, 0.035, "plastic_black", seg=10, axis="X")
+    p.box(0, 0, 0.12 + (h - 0.16) / 2, w, d, h - 0.16, body)
+    p.box(0, 0, h - 0.02, w + 0.04, d + 0.04, 0.04, _hm("teal", HOSP_TEAL, rough=0.4))
+    cols = ((0.30, 0.55, 0.85), (0.95, 0.75, 0.25), (0.45, 0.70, 0.45), (0.85, 0.40, 0.35), (0.30, 0.55, 0.85))
+    for k in range(5):
+        z = 0.22 + k * 0.15
+        p.box(0, -d / 2 - 0.006, z, w - 0.06, 0.012, 0.13, _hm("drawer_c%d" % k, cols[k]))
+        p.box(0, -d / 2 - 0.016, z + 0.03, 0.2, 0.012, 0.015, "metal")
+    p.box(0, d / 2 + 0.06, h - 0.05, w - 0.1, 0.025, 0.025, "metal")
+    for sx in (-1, 1):
+        p.box(sx * (w / 2 - 0.08), d / 2 + 0.04, h - 0.05, 0.02, 0.06, 0.02, "metal")
+    p.box(w / 2 + 0.08, 0, h * 0.55, 0.12, 0.25, 0.3, _hm("bin_yellow", (0.95, 0.80, 0.15)))
+    if laptop:
+        p.box(0, 0.02, h + 0.008, 0.32, 0.22, 0.016, "metal")
+        p.box(0, 0.13, h + 0.115, 0.32, 0.012, 0.21, "metal_dark")
+        p.box(0.25, -0.1, h + 0.03, 0.05, 0.12, 0.05, "plastic_black")
+    p.finish(footprint=(w + 0.2, d + 0.1))
+    return p
+
+
+def emergency_cart(S, x, y, yaw=0.0, w=0.8, d=0.55, h=1.05, name="EmergencyCart"):
+    """急救車：紅色抽屜車、頂部除顫器、側掛氧氣瓶、背板（CPR 板）。正面朝本地 -Y。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    red = _hm("ecart_red", (0.78, 0.14, 0.12), rough=0.4)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p.cyl(sx * (w / 2 - 0.07), sy * (d / 2 - 0.07), 0.05, 0.045, 0.04, "plastic_black", seg=10, axis="X")
+    p.box(0, 0, 0.12 + (h - 0.16) / 2, w, d, h - 0.16, red)
+    p.box(0, 0, h - 0.02, w + 0.04, d + 0.04, 0.04, "plastic_black")
+    for k in range(5):
+        z = 0.22 + k * 0.16
+        p.box(0, -d / 2 - 0.006, z, w - 0.06, 0.012, 0.14, _hm("ecart_drawer", (0.86, 0.22, 0.18), rough=0.4))
+        p.box(0, -d / 2 - 0.016, z + 0.03, 0.26, 0.012, 0.015, "metal")
+    p.box(0.08, 0.02, h + 0.1, 0.36, 0.28, 0.16, _hm("defib", (0.95, 0.75, 0.15)))
+    p.box(0.08, -0.12, h + 0.12, 0.2, 0.004, 0.08, _hm("defib_scr", (0.2, 0.9, 0.4), emit=(0.2, 0.9, 0.4)))
+    p.cyl(-w / 2 - 0.07, 0, 0.65, 0.06, 0.6, _hm("oxygen", (0.92, 0.92, 0.92), metal=0.3), seg=12)
+    p.cyl(-w / 2 - 0.07, 0, 0.99, 0.025, 0.08, _hm("o2_top", (0.15, 0.55, 0.25)), seg=10)
+    p.box(0, d / 2 + 0.02, h + 0.25, w * 0.8, 0.02, 0.5, _hm("cpr_board", (0.95, 0.62, 0.15)))
+    p.finish(footprint=(w + 0.2, d + 0.05))
+    return p
+
+
+def wheelchair(S, x, y, yaw=0.0, name="Wheelchair"):
+    """輪椅（人坐向本地 +Y）：兩大後輪、前小輪、座墊、椅背、扶手、腳踏。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    frame = _hm("wc_frame", (0.62, 0.64, 0.66), rough=0.35, metal=0.5)
+    seat = _hm("wc_seat", (0.12, 0.18, 0.24), rough=0.8)
+    for sx in (-1, 1):
+        p.cyl(sx * 0.33, -0.12, 0.3, 0.30, 0.03, "plastic_black", seg=24, axis="X")
+        p.cyl(sx * 0.35, -0.12, 0.3, 0.26, 0.01, frame, seg=24, axis="X")
+        p.cyl(sx * 0.22, 0.28, 0.08, 0.08, 0.03, "plastic_black", seg=12, axis="X")
+        p.box(sx * 0.24, 0.05, 0.3, 0.025, 0.55, 0.025, frame)
+        p.box(sx * 0.24, -0.2, 0.68, 0.025, 0.025, 0.55, frame)
+        p.box(sx * 0.27, 0.0, 0.68, 0.05, 0.36, 0.04, seat)
+        p.box(sx * 0.12, 0.42, 0.12, 0.14, 0.12, 0.015, frame)
+        p.box(sx * 0.2, 0.36, 0.22, 0.02, 0.02, 0.25, frame)
+    p.box(0, 0.02, 0.48, 0.44, 0.42, 0.05, seat)
+    p.box(0, -0.2, 0.72, 0.44, 0.03, 0.4, seat)
+    p.finish(footprint=(0.66, 0.8, 0, 0.05))
+    return p
+
+
+def wall_dispenser(S, x, y, yaw=0.0, z=1.2, kind="sanitizer", name="Dispenser"):
+    """壁掛小設備（面朝本地 -Y）：kind=sanitizer 乾洗手、gloves 手套盒架、sharps 尖銳物收集盒。"""
+    p = Piece(S, name, x, y, z, yaw=yaw, coll="PROPS")
+    if kind == "sanitizer":
+        p.box(0, -0.05, 0, 0.12, 0.1, 0.24, "plastic_white")
+        p.box(0, -0.101, 0.04, 0.08, 0.004, 0.05, _hm("sanit_win", (0.55, 0.80, 0.85), rough=0.1))
+        p.box(0, -0.09, -0.1, 0.06, 0.05, 0.02, "metal_dark")
+    elif kind == "gloves":
+        p.box(0, -0.06, 0, 0.42, 0.12, 0.26, "metal")
+        for k, c in enumerate(((0.35, 0.55, 0.9), (0.6, 0.45, 0.85), (0.92, 0.92, 0.92))):
+            p.box(-0.14 + k * 0.14, -0.065, 0.0, 0.12, 0.1, 0.22, _hm("glove_%d" % k, c))
+    else:
+        p.box(0, -0.07, 0, 0.26, 0.14, 0.3, _hm("sharps", (0.92, 0.80, 0.15)))
+        p.box(0, -0.07, 0.16, 0.27, 0.15, 0.03, _hm("sharps_lid", (0.85, 0.20, 0.15)))
+    p.finish(obstacle=False)
+    return p
+
+
+def linen_cart(S, x, y, yaw=0.0, w=0.8, d=0.5, h=1.0, name="LinenCart"):
+    """布巾車：不鏽鋼框、兩個布袋（乾淨藍／污衣黃）。"""
+    p = Piece(S, name, x, y, yaw=yaw)
+    frame = _hm("lc_frame", (0.72, 0.74, 0.76), rough=0.3, metal=0.4)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p.cyl(sx * (w / 2 - 0.04), sy * (d / 2 - 0.04), h / 2 + 0.03, 0.012, h - 0.06, frame, seg=6)
+            p.cyl(sx * (w / 2 - 0.04), sy * (d / 2 - 0.04), 0.04, 0.035, 0.03, "plastic_black", seg=8, axis="X")
+    p.box(0, 0, h, w, d, 0.02, frame)
+    p.box(-w / 4, 0, h * 0.6, w / 2 - 0.04, d - 0.06, h * 0.72, _hm("bag_blue", (0.35, 0.55, 0.80), rough=0.9))
+    p.box(w / 4, 0, h * 0.6, w / 2 - 0.04, d - 0.06, h * 0.72, _hm("bag_yellow", (0.92, 0.82, 0.30), rough=0.9))
+    p.finish(footprint=(w, d))
+    return p

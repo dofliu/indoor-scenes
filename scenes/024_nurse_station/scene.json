@@ -1,0 +1,513 @@
+{
+  "id": "024",
+  "name_zh": "醫院護理站",
+  "name_en": "Hospital Nurse Station",
+  "category": "service",
+  "size_m": [
+    12,
+    10
+  ],
+  "height_m": 3.0,
+  "doors": [
+    {
+      "id": "DOOR_S_01",
+      "wall": "S",
+      "offset_m": 3.0,
+      "width_m": 1.0,
+      "position": [
+        3.0,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "id": "DOOR_S_02",
+      "wall": "S",
+      "offset_m": 9.0,
+      "width_m": 1.0,
+      "position": [
+        9.0,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "id": "DOOR_W_01",
+      "wall": "W",
+      "offset_m": 5.0,
+      "width_m": 1.0,
+      "position": [
+        0.1,
+        5.0,
+        0.0
+      ]
+    },
+    {
+      "id": "DOOR_E_01",
+      "wall": "E",
+      "offset_m": 5.0,
+      "width_m": 1.0,
+      "position": [
+        11.9,
+        5.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "SEAT_station_01",
+      "type": "SEAT",
+      "use": "station",
+      "position": [
+        4.35,
+        4.95,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    },
+    {
+      "id": "STATUS_01",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        4.35,
+        4.95,
+        2.2
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "SEAT_station_02",
+      "type": "SEAT",
+      "use": "station",
+      "position": [
+        5.45,
+        4.95,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    },
+    {
+      "id": "STATUS_02",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        5.45,
+        4.95,
+        2.2
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "SEAT_station_03",
+      "type": "SEAT",
+      "use": "station",
+      "position": [
+        6.55,
+        4.95,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    },
+    {
+      "id": "STATUS_03",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        6.55,
+        4.95,
+        2.2
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "SEAT_station_04",
+      "type": "SEAT",
+      "use": "station",
+      "position": [
+        7.65,
+        4.95,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    },
+    {
+      "id": "STATUS_04",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        7.65,
+        4.95,
+        2.2
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "STAND_counter_01",
+      "type": "STAND",
+      "use": "counter",
+      "position": [
+        4.8,
+        3.0,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "STAND_counter_02",
+      "type": "STAND",
+      "use": "counter",
+      "position": [
+        7.2,
+        3.0,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "STAND_station_back_01",
+      "type": "STAND",
+      "use": "station_back",
+      "position": [
+        6.0,
+        6.45,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    },
+    {
+      "id": "POI_med_dispenser_01",
+      "type": "POI",
+      "use": "med_dispenser",
+      "position": [
+        1.0,
+        8.7,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "POI_med_fridge_01",
+      "type": "POI",
+      "use": "med_fridge",
+      "position": [
+        2.1,
+        8.45,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "STAND_med_prep_01",
+      "type": "STAND",
+      "use": "med_prep",
+      "position": [
+        3.75,
+        8.75,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "POI_med_cart_01",
+      "type": "POI",
+      "use": "med_cart",
+      "position": [
+        1.55,
+        7.85,
+        0.0
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "STATUS_05",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        2.6,
+        8.5,
+        2.2
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "POI_supplies_01",
+      "type": "POI",
+      "use": "supplies",
+      "position": [
+        6.0,
+        8.85,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "POI_linen_01",
+      "type": "POI",
+      "use": "linen",
+      "position": [
+        6.1,
+        7.15,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "STATUS_06",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        8.0,
+        8.7,
+        2.2
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "STATUS_07",
+      "type": "STATUS",
+      "use": "",
+      "position": [
+        10.7,
+        8.7,
+        2.2
+      ],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "STAND_bedside_01",
+      "type": "STAND",
+      "use": "bedside",
+      "position": [
+        8.95,
+        8.1,
+        0.0
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "STAND_bedside_02",
+      "type": "STAND",
+      "use": "bedside",
+      "position": [
+        9.85,
+        7.8,
+        0.0
+      ],
+      "yaw_deg": -90
+    },
+    {
+      "id": "SEAT_visitor_01",
+      "type": "SEAT",
+      "use": "visitor",
+      "position": [
+        7.0,
+        8.0,
+        0.0
+      ],
+      "yaw_deg": -90
+    },
+    {
+      "id": "SEAT_visitor_02",
+      "type": "SEAT",
+      "use": "visitor",
+      "position": [
+        11.4,
+        7.1,
+        0.0
+      ],
+      "yaw_deg": 30
+    },
+    {
+      "id": "STAND_cart_01",
+      "type": "STAND",
+      "use": "cart",
+      "position": [
+        9.7,
+        5.95,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "SEAT_waiting_01",
+      "type": "SEAT",
+      "use": "waiting",
+      "position": [
+        5.2,
+        0.75,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "SEAT_waiting_02",
+      "type": "SEAT",
+      "use": "waiting",
+      "position": [
+        6.0,
+        0.75,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "SEAT_waiting_03",
+      "type": "SEAT",
+      "use": "waiting",
+      "position": [
+        6.8,
+        0.75,
+        0.0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "POI_sanitizer_01",
+      "type": "POI",
+      "use": "sanitizer",
+      "position": [
+        3.9,
+        0.8,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    },
+    {
+      "id": "POI_sanitizer_02",
+      "type": "POI",
+      "use": "sanitizer",
+      "position": [
+        8.1,
+        0.8,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    },
+    {
+      "id": "STAND_patient_board_01",
+      "type": "STAND",
+      "use": "patient_board",
+      "position": [
+        1.0,
+        2.6,
+        0.0
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "POI_emergency_cart_01",
+      "type": "POI",
+      "use": "emergency_cart",
+      "position": [
+        10.6,
+        2.8,
+        0.0
+      ],
+      "yaw_deg": -90
+    },
+    {
+      "id": "POI_wheelchair_01",
+      "type": "POI",
+      "use": "wheelchair",
+      "position": [
+        10.8,
+        1.55,
+        0.0
+      ],
+      "yaw_deg": 180.0
+    }
+  ],
+  "tags": [
+    "hospital",
+    "healthcare",
+    "nurse-station",
+    "medication-room",
+    "observation-beds",
+    "service"
+  ],
+  "nav": {
+    "file": "navmesh.glb",
+    "cell_m": 0.25,
+    "margin_m": 0.3,
+    "cells": 1022
+  },
+  "files": {
+    "blend": "scene.blend",
+    "glb": "scene.glb",
+    "navmesh": "navmesh.glb",
+    "preview": "preview.png",
+    "plan": "plan.png",
+    "build": "build.py"
+  },
+  "coord": "Blender Z-up, +Y north, SW corner origin; glb is glTF Y-up (gx=x, gy=z, gz=-y)",
+  "created": "2026-11-30",
+  "stations": [
+    {
+      "seat": "SEAT_station_01",
+      "status_anchor": "STATUS_01",
+      "monitor": "NurseMonitor_01"
+    },
+    {
+      "seat": "SEAT_station_02",
+      "status_anchor": "STATUS_02",
+      "monitor": "NurseMonitor_02"
+    },
+    {
+      "seat": "SEAT_station_03",
+      "status_anchor": "STATUS_03",
+      "monitor": "NurseMonitor_03"
+    },
+    {
+      "seat": "SEAT_station_04",
+      "status_anchor": "STATUS_04",
+      "monitor": "NurseMonitor_04"
+    }
+  ],
+  "beds": [
+    {
+      "id": "BED_01",
+      "object": "Bed_01",
+      "status_anchor": "STATUS_06",
+      "nurse_anchor": "STAND_bedside_01",
+      "visitor_seat": "SEAT_visitor_01",
+      "monitor": "VitalsMonitor_01"
+    },
+    {
+      "id": "BED_02",
+      "object": "Bed_02",
+      "status_anchor": "STATUS_07",
+      "nurse_anchor": "STAND_bedside_02",
+      "visitor_seat": "SEAT_visitor_02",
+      "monitor": "VitalsMonitor_02"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "MED_ROOM",
+      "name_zh": "給藥準備室",
+      "rect": [
+        0.2,
+        7.2,
+        5.0,
+        9.8
+      ],
+      "door": [
+        2.5,
+        3.6
+      ],
+      "status_anchor": "STATUS_05"
+    },
+    {
+      "id": "OBS_BAY",
+      "name_zh": "觀察區（2 床）",
+      "rect": [
+        7.0,
+        7.2,
+        11.8,
+        9.8
+      ]
+    }
+  ]
+}

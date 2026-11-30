@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "scenes": [
     {
       "id": "001",
@@ -564,6 +564,31 @@
       ],
       "created": "2026-11-29",
       "preview": "scenes/023_training_room/preview.png"
+    },
+    {
+      "id": "024",
+      "dir": "024_nurse_station",
+      "name_zh": "醫院護理站",
+      "name_en": "Hospital Nurse Station",
+      "category": "service",
+      "size_m": [
+        12,
+        10
+      ],
+      "height_m": 3.0,
+      "doors": 4,
+      "anchors": 33,
+      "seats": 9,
+      "tags": [
+        "hospital",
+        "healthcare",
+        "nurse-station",
+        "medication-room",
+        "observation-beds",
+        "service"
+      ],
+      "created": "2026-11-30",
+      "preview": "scenes/024_nurse_station/preview.png"
     }
   ]
 }
